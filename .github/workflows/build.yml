@@ -1,0 +1,44 @@
+name: Gerar Luck StudioMIDI para Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar bibliotecas
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Testar se tudo importa
+        run: python -c "import PyQt6, mido, rtmidi, tinysoundfont, sounddevice, numpy; print('ok')"
+
+      - name: Gerar o programa (.exe)
+        run: >
+          pyinstaller --noconfirm --windowed --name LuckStudioMIDI
+          --icon icone.ico --add-data "icone.ico;."
+          --collect-all tinysoundfont --collect-all sounddevice
+          --hidden-import rtmidi main.py
+
+      - name: Baixar SoundFont grátis (GeneralUser GS)
+        continue-on-error: true
+        shell: pwsh
+        run: Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/main/GeneralUser-GS.sf2" -OutFile "dist/LuckStudioMIDI/GeneralUser-GS.sf2"
+
+      - name: Juntar instruções
+        shell: pwsh
+        run: Copy-Item LEIA-ME.txt dist/LuckStudioMIDI/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LuckStudioMIDI-Windows
+          path: dist/LuckStudioMIDI

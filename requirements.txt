@@ -1,0 +1,6 @@
+PyQt6
+mido
+python-rtmidi
+tinysoundfont
+sounddevice
+numpy

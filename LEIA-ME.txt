@@ -1,0 +1,44 @@
+LUCK STUDIOMIDI 1.0 — Sequenciador MIDI de 16 pistas
+====================================================
+
+COMO ABRIR
+1. Descompacte a pasta inteira (não rode de dentro do zip).
+2. Dê dois cliques em LuckStudioMIDI.exe
+   (se o Windows avisar "protegeu o computador": Mais informações > Executar assim mesmo).
+3. O som já vem pronto: o SoundFont GeneralUser-GS.sf2 fica na mesma pasta e é carregado sozinho.
+   Para usar outro: Arquivo > Carregar SoundFont (SF2). O programa lembra o último.
+
+TECLADO M-VAVE SMK-37 PRO
+- Ligue pelo cabo USB ANTES de abrir o programa: ele é escolhido sozinho.
+- Se ligar depois: MIDI > Procurar teclados de novo, e escolha em MIDI > Teclado / controlador.
+- O teclado toca o instrumento da pista selecionada (ou da pista armada com ●).
+
+GRAVAR UMA PISTA
+1. Clique no ● da pista (arma a pista) e escolha o instrumento.
+2. Ligue "Metrônomo" e "Contagem" se quiser.
+3. Clique em ● vermelho (ou tecla R). Depois de 1 compasso de contagem, toque.
+4. Espaço para parar. Grave a próxima pista do mesmo jeito (as outras tocam junto).
+
+EDITAR
+- Arranjo (em cima): clique e arraste sobre as pistas para selecionar compassos.
+  Editar > Copiar (Ctrl+C), Colar (Ctrl+V), Apagar notas (Ctrl+Del),
+  Inserir compassos (Ctrl+I), Excluir compassos (Ctrl+Shift+Del).
+- Pistas: Editar > Copiar / Colar / Limpar / Inserir / Excluir pista.
+- Editor de notas (embaixo): clique cria nota, arraste move, puxe a ponta muda a duração,
+  botão direito apaga, dois cliques muda a força. Delete apaga as selecionadas.
+- Ctrl+Z desfaz, Ctrl+Y refaz.
+
+TOM E ANDAMENTO
+- O tom da música aparece em laranja na barra de cima.
+- −½ e +½ sobem ou descem meio tom (todas as pistas ou só a selecionada). Bateria não muda.
+- Andamento em BPM e fórmula de compasso ao lado.
+
+MIXER (F3)
+- Volume, pan, mudo (M), solo (S) e medidor de cada pista, mais o volume mestre.
+
+ARQUIVOS
+- Abrir/Salvar MIDI (.mid, .kar).
+- Arquivo > Exportar música em WAV: gera o áudio com o SoundFont.
+- Arquivo > Converter arquivo MIDI em WAV: escolhe um .mid e gera o .wav.
+
+ATALHOS: Espaço tocar/parar • R gravar • Home início • Esc pânico (silencia) • F3 mixer
